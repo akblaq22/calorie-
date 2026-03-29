@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalorieClass — Food Calories by Category</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Calorie Class</p>
+        <h1>Calories by food category</h1>
+        <p>Explore calorie averages and macronutrient breakdowns for major food classes, then estimate intake by servings.</p>
+        <div class="hero-actions">
+          <a href="#categories" class="button">Browse categories</a>
+          <a href="#calculator" class="button button-secondary">Estimate calories</a>
+        </div>
+        <div class="hero-search">
+          <label for="searchFood" class="visually-hidden">Search food class or example item</label>
+          <input id="searchFood" type="search" placeholder="Search food class or example item" />
+          <button id="searchButton" type="button" class="button button-secondary">Search</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-content">
+          <h2>Popular food classes</h2>
+          <ul>
+            <li>Fruits: ~60 kcal per serving</li>
+            <li>Vegetables: ~35 kcal per serving</li>
+            <li>Protein: ~180 kcal per serving</li>
+            <li>Snacks: ~250 kcal per serving</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="categories" class="section">
+      <div class="section-header">
+        <p class="eyebrow">Food Categories</p>
+        <h2>Calories and macros per food class</h2>
+      </div>
+      <div id="categoryGrid" class="grid"></div>
+    </section>
+
+    <section class="section detail-panel">
+      <div>
+        <p class="eyebrow">Category details</p>
+        <h2 id="detailTitle">Select a food category</h2>
+        <p id="detailDescription">Click any card above to view average calories and macronutrient breakdown for that food class.</p>
+        <p id="detailSamples" class="detail-samples"></p>
+      </div>
+      <div class="detail-stats">
+        <div>
+          <span>Average calories</span>
+          <strong id="detailCalories">—</strong>
+        </div>
+        <div>
+          <span>Carbs</span>
+          <strong id="detailCarbs">—</strong>
+        </div>
+        <div>
+          <span>Protein</span>
+          <strong id="detailProtein">—</strong>
+        </div>
+        <div>
+          <span>Fat</span>
+          <strong id="detailFat">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section calculator">
+      <div class="section-header">
+        <p class="eyebrow">Calorie Estimator</p>
+        <h2>Estimate calories by servings</h2>
+      </div>
+      <form id="estimateForm" class="form-grid">
+        <label>
+          Food class
+          <select id="categorySelect"></select>
+        </label>
+        <label>
+          Servings
+          <input id="servingsInput" type="number" min="0.25" step="0.25" value="1" />
+        </label>
+        <div class="submit-row">
+          <button type="submit" class="button">Calculate</button>
+        </div>
+      </form>
+      <div class="result-card">
+        <p>Estimated calories</p>
+        <h3 id="estimateCalories">— kcal</h3>
+        <p id="estimateMacros">Carbs — | Protein — | Fat —</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <p>© 2026 CalorieClass. Built to track food categories and estimate calorie intake.</p>
+      <p>Professional nutrition guidance should always be personalized.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
